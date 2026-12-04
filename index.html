@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#2b1d3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>OVERKITCHEN</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="game" aria-label="Cozinha 3D"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="chip" id="hud-mode"></div>
+    <div class="chip title">OVER<b>KITCHEN</b></div>
+    <button class="chip btn-pause" id="btn-pause" type="button">Pausar</button>
+    <div class="player-tag p1" id="tag-0"><b>Chef 1</b><span></span></div>
+    <div class="player-tag p2" id="tag-1"><b>Chef 2</b><span></span></div>
+    <div id="toast" role="status"></div>
+  </div>
+
+  <section id="lobby" class="overlay">
+    <div class="panel lobby-panel">
+      <h1 class="logo">OVER<span>KITCHEN</span></h1>
+      <p class="sub">Pareie os controles no Bluetooth do celular e <b>aperte qualquer botão</b>.</p>
+      <div class="slots">
+        <article class="slot p1" id="slot-0"><h2>Jogador 1</h2><p class="state">Desconectado</p><p class="pad-name">Nenhum controle</p></article>
+        <article class="slot p2" id="slot-1"><h2>Jogador 2</h2><p class="state">Desconectado</p><p class="pad-name">Nenhum controle</p></article>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-solo" disabled>Jogar sozinho</button>
+        <button type="button" class="btn alt" id="btn-coop" disabled>Jogar em dupla</button>
+      </div>
+      <p class="hint" id="lobby-hint">Aguardando controle…</p>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2 id="pause-title">Jogo pausado</h2>
+      <p id="pause-text"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-resume">Continuar</button>
+        <button type="button" class="btn alt" id="btn-menu">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="rotate" class="overlay">
+    <div class="panel"><div class="phone"></div><h2>Vire o celular</h2><p>OVERKITCHEN é jogado na horizontal.</p></div>
+  </section>
+
+  <section id="error" class="overlay hidden">
+    <div class="panel"><h2>Não foi possível abrir o jogo</h2><p id="error-text"></p></div>
+  </section>
+
+  <script>
+    // Script clássico: mostra uma mensagem se o módulo principal não carregar.
+    window.showGameError = function (text) {
+      document.getElementById('error-text').textContent = text;
+      document.getElementById('error').classList.remove('hidden');
+    };
+    window.bootTimer = setTimeout(function () {
+      window.showGameError('O jogo não carregou. Abra por um servidor (http/https), não pelo arquivo, e verifique a internet: o Three.js vem de um CDN.');
+    }, 15000);
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

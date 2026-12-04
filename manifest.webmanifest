@@ -1,0 +1,10 @@
+{
+  "name": "OVERKITCHEN",
+  "short_name": "Overkitchen",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2b1d3a",
+  "theme_color": "#2b1d3a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
